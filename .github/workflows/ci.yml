@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+
+      - name: Compile and run unit tests
+        run: mvn --batch-mode --no-transfer-progress verify
+
+      - name: Confirm E2E test discovery
+        run: mvn --batch-mode --no-transfer-progress -Pe2e -DskipTests test-compile
