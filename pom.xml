@@ -9,8 +9,7 @@
     <version>1.0-SNAPSHOT</version>
 
     <properties>
-        <maven.compiler.source>19</maven.compiler.source>
-        <maven.compiler.target>19</maven.compiler.target>
+        <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
         <!-- גרסאות -->
@@ -18,6 +17,7 @@
         <selenium.version>4.13.0</selenium.version>
         <appium.version>8.6.0</appium.version>
         <surefire.version>3.0.0</surefire.version>
+        <excluded.test.tags>e2e</excluded.test.tags>
     </properties>
 
     <!-- נועל את כל מודולי JUnit ל-5.10.4 כדי שלא ייכנס 6.x-M1 -->
@@ -59,7 +59,19 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>${surefire.version}</version>
+                <configuration>
+                    <excludedGroups>${excluded.test.tags}</excludedGroups>
+                </configuration>
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <profile>
+            <id>e2e</id>
+            <properties>
+                <excluded.test.tags>none</excluded.test.tags>
+            </properties>
+        </profile>
+    </profiles>
 </project>
